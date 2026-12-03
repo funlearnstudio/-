@@ -1,0 +1,8 @@
+project_id = "independent-newsroom"
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+enable_signup = false
+[auth.mfa.totp]
+enroll_enabled = true
+verify_enabled = true

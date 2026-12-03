@@ -1,0 +1,11 @@
+begin;
+grant select,insert,delete on research_sources,claim_evidence to authenticated;
+create policy research_source_read on research_sources for select using(allows('research'));
+create policy research_source_insert on research_sources for insert with check(allows('research'));
+create policy research_source_delete on research_sources for delete using(allows('research'));
+create policy claim_evidence_read on claim_evidence for select using(allows('verify'));
+create policy claim_evidence_insert on claim_evidence for insert with check(allows('verify'));
+create policy claim_evidence_delete on claim_evidence for delete using(allows('verify'));
+create trigger research_source_audit after insert or delete on research_sources for each row execute function audit_write();
+create trigger claim_evidence_audit after insert or delete on claim_evidence for each row execute function audit_write();
+commit;
